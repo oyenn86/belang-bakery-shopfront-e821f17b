@@ -15,6 +15,10 @@ SRC = os.path.join(HERE, "shopfront.png")
 
 
 def main():
+    # fail loudly and clearly if the picture is missing or empty, so a
+    # broken checkout is obvious in the harness log instead of a traceback
+    if not os.path.isfile(SRC) or os.path.getsize(SRC) == 0:
+        raise SystemExit(f"missing or empty shopfront picture: {SRC}")
     # sanity: the picture must be a whole PNG inside the gate caps
     with open(SRC, "rb") as fh:
         head = fh.read(24)
